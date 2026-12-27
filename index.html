@@ -17,9 +17,7 @@
     --text: #f4f4f5;
     --muted: #a1a1aa;
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
   body {
     font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     background:
@@ -30,10 +28,8 @@
     min-height: 100vh;
     padding: 24px 16px 60px;
   }
-
   .container { max-width: 1180px; margin: 0 auto; }
 
-  /* Top bar */
   .topbar {
     display: flex; align-items: center; justify-content: space-between;
     gap: 12px; flex-wrap: wrap; margin-bottom: 24px;
@@ -59,8 +55,9 @@
   }
   .btn:hover { border-color: var(--accent); background: #1c1c24; }
   .btn-danger:hover { border-color: #ef4444; color: #fca5a5; }
+  .btn-github { border-color: rgba(251,191,36,0.5); color: var(--gold); }
+  .btn-github:hover { border-color: var(--gold); background: rgba(251,191,36,0.1); }
 
-  /* Hero / stats */
   .hero {
     display: flex; flex-wrap: wrap; gap: 18px;
     align-items: center; justify-content: space-between;
@@ -105,12 +102,10 @@
   .stat .val.gold { color: var(--gold); }
   .stat .val.green { color: var(--green); }
 
-  /* Clan Leader Spotlight */
   .leader-spotlight {
     display: flex; align-items: center; justify-content: space-between;
     gap: 18px; flex-wrap: wrap;
-    background:
-      linear-gradient(90deg, rgba(251,191,36,0.14), rgba(20,20,26,0.94) 55%, rgba(20,20,26,0.94));
+    background: linear-gradient(90deg, rgba(251,191,36,0.14), rgba(20,20,26,0.94) 55%, rgba(20,20,26,0.94));
     border: 1px solid rgba(251, 191, 36, 0.55);
     border-radius: 18px;
     padding: 18px 22px;
@@ -121,26 +116,18 @@
   }
   .leader-spotlight::after {
     content: "👑";
-    position: absolute;
-    right: 18px; top: 50%;
+    position: absolute; right: 18px; top: 50%;
     transform: translateY(-50%);
-    font-size: 5.5rem;
-    opacity: 0.07;
-    pointer-events: none;
+    font-size: 5.5rem; opacity: 0.07; pointer-events: none;
   }
   .leader-info { display: flex; align-items: center; gap: 16px; position: relative; z-index: 1; }
   .leader-badge {
     display: inline-flex; align-items: center; gap: 5px;
-    background: rgba(251, 191, 36, 0.16);
-    color: var(--gold);
+    background: rgba(251, 191, 36, 0.16); color: var(--gold);
     border: 1px solid rgba(251, 191, 36, 0.55);
-    padding: 3px 10px;
-    border-radius: 999px;
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    margin-bottom: 5px;
+    padding: 3px 10px; border-radius: 999px;
+    font-size: 0.72rem; font-weight: 800; letter-spacing: 0.8px;
+    text-transform: uppercase; margin-bottom: 5px;
   }
   .leader-name {
     font-size: 1.35rem; font-weight: 900; color: var(--text);
@@ -151,17 +138,14 @@
   .leader-stat {
     background: rgba(10,10,13,0.72);
     border: 1px solid rgba(251,191,36,0.28);
-    border-radius: 12px;
-    padding: 9px 14px;
-    min-width: 100px;
-    text-align: center;
+    border-radius: 12px; padding: 9px 14px;
+    min-width: 100px; text-align: center;
   }
   .leader-stat .k { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); font-weight: 700; }
   .leader-stat .v { font-size: 1.05rem; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
   .leader-stat .v.gold { color: var(--gold); }
   .leader-stat .v.green { color: var(--green); }
 
-  /* Podium */
   .section-label {
     font-size: 0.78rem; font-weight: 800; text-transform: uppercase;
     letter-spacing: 1.1px; color: var(--muted);
@@ -169,26 +153,19 @@
     display: flex; align-items: center; gap: 6px;
   }
   .podium {
-    display: grid;
-    grid-template-columns: 1fr 1.18fr 1fr;
-    gap: 16px;
-    align-items: end;
-    margin-bottom: 22px;
+    display: grid; grid-template-columns: 1fr 1.18fr 1fr;
+    gap: 16px; align-items: end; margin-bottom: 22px;
   }
   .podium-card {
     background: linear-gradient(180deg, #17171e, #111116);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 18px 16px;
-    text-align: center;
-    position: relative;
+    border: 1px solid var(--border); border-radius: 16px;
+    padding: 18px 16px; text-align: center; position: relative;
     transition: transform 0.18s, border-color 0.18s;
   }
   .podium-card:hover { transform: translateY(-3px); }
   .podium-card .medal { font-size: 1.5rem; margin-bottom: 8px; }
   .podium-card .player-line {
-    display: flex; flex-direction: column; align-items: center; gap: 10px;
-    margin-top: 10px;
+    display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 10px;
   }
   .podium-card .name {
     font-weight: 800; font-size: 1.02rem; max-width: 100%;
@@ -202,21 +179,14 @@
   .podium-card .streak-line {
     color: var(--green); font-size: 0.82rem; margin-top: 3px; font-weight: 600;
   }
-  .podium-card.p1 {
-    border-color: rgba(251, 191, 36, 0.55);
-    box-shadow: 0 0 40px rgba(251, 191, 36, 0.1);
-    padding: 24px 16px 20px;
-  }
+  .podium-card.p1 { border-color: rgba(251, 191, 36, 0.55); box-shadow: 0 0 40px rgba(251, 191, 36, 0.1); padding: 24px 16px 20px; }
   .podium-card.p2 { border-color: rgba(203, 213, 225, 0.32); }
   .podium-card.p3 { border-color: rgba(217, 119, 6, 0.36); }
 
-  /* Table card */
   .roster-card {
     background: linear-gradient(180deg, rgba(20,20,26,0.95), rgba(14,14,18,0.98));
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 16px 50px rgba(0,0,0,0.45);
+    border: 1px solid var(--border); border-radius: 18px;
+    overflow: hidden; box-shadow: 0 16px 50px rgba(0,0,0,0.45);
   }
   .roster-head {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
@@ -238,22 +208,14 @@
   .table-wrap { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; min-width: 720px; }
   thead th {
-    position: sticky; top: 0; z-index: 3;
-    background: #15151c;
-    padding: 12px 14px;
-    text-align: left;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--muted);
-    font-weight: 800;
+    position: sticky; top: 0; z-index: 3; background: #15151c;
+    padding: 12px 14px; text-align: left; font-size: 0.7rem;
+    text-transform: uppercase; letter-spacing: 1px;
+    color: var(--muted); font-weight: 800;
     border-bottom: 1px solid var(--border);
   }
   thead th.center, tbody td.center { text-align: center; }
-  tbody tr {
-    border-bottom: 1px solid rgba(42,42,53,0.55);
-    transition: background 0.12s;
-  }
+  tbody tr { border-bottom: 1px solid rgba(42,42,53,0.55); transition: background 0.12s; }
   tbody tr:last-child { border-bottom: none; }
   tbody tr:hover { background: rgba(220,38,38,0.06); }
   tbody td { padding: 10px 14px; font-size: 0.9rem; vertical-align: middle; }
@@ -265,10 +227,7 @@
     border-left: 3px solid var(--gold);
   }
 
-  .rank-cell {
-    width: 68px; font-weight: 800; font-size: 0.95rem;
-    text-align: center; font-variant-numeric: tabular-nums;
-  }
+  .rank-cell { width: 68px; font-weight: 800; font-size: 0.95rem; text-align: center; font-variant-numeric: tabular-nums; }
   .rank-cell.gold { color: var(--gold); }
   .rank-cell.silver { color: var(--silver); }
   .rank-cell.bronze { color: var(--bronze); }
@@ -279,163 +238,87 @@
 
   .mini-crown-badge {
     display: inline-flex; align-items: center; gap: 3px;
-    background: rgba(251, 191, 36, 0.18);
-    color: var(--gold);
+    background: rgba(251, 191, 36, 0.18); color: var(--gold);
     border: 1px solid rgba(251, 191, 36, 0.5);
-    font-size: 0.66rem;
-    font-weight: 800;
-    padding: 2px 7px;
-    border-radius: 999px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
+    font-size: 0.66rem; font-weight: 800; padding: 2px 7px;
+    border-radius: 999px; letter-spacing: 0.5px; text-transform: uppercase;
   }
-
   .pill {
     display: inline-block; padding: 3px 8px; border-radius: 999px;
     font-size: 0.74rem; font-weight: 700; border: 1px solid var(--border);
     background: #18181f; color: var(--muted);
   }
-  .kills-num {
-    color: var(--gold); font-weight: 800; font-variant-numeric: tabular-nums;
-  }
-  .streak-num {
-    color: var(--green); font-weight: 800; font-variant-numeric: tabular-nums;
-  }
+  .kills-num { color: var(--gold); font-weight: 800; font-variant-numeric: tabular-nums; }
+  .streak-num { color: var(--green); font-weight: 800; font-variant-numeric: tabular-nums; }
 
-  /* Clickable avatar square */
   .avatar-btn {
-    position: relative;
-    width: 52px; height: 52px;
-    border-radius: 11px;
-    border: 2px solid var(--border);
-    background: #1a1a22;
-    padding: 0;
-    cursor: pointer;
-    overflow: hidden;
-    flex-shrink: 0;
-    display: block;
+    position: relative; width: 52px; height: 52px;
+    border-radius: 11px; border: 2px solid var(--border);
+    background: #1a1a22; padding: 0; cursor: pointer;
+    overflow: hidden; flex-shrink: 0; display: block;
     transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
   }
   .avatar-btn.lg { width: 78px; height: 78px; border-radius: 15px; }
-  .avatar-btn.leader-av {
-    border-color: var(--gold);
-    box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.25);
-  }
-  .avatar-btn img {
-    width: 100%; height: 100%; object-fit: cover; display: block;
-    pointer-events: none;
-  }
+  .avatar-btn.leader-av { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.25); }
+  .avatar-btn img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
   .avatar-btn .edit-overlay {
-    position: absolute; inset: 0;
-    display: flex; align-items: center; justify-content: center;
-    background: rgba(0,0,0,0.62);
-    color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.2px;
-    opacity: 0; transition: opacity 0.15s;
-    pointer-events: none;
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.62); color: #fff; font-size: 11px; font-weight: 700;
+    opacity: 0; transition: opacity 0.15s; pointer-events: none;
   }
   .avatar-btn.lg .edit-overlay { font-size: 13px; }
-  .avatar-btn:hover {
-    transform: scale(1.05);
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(220,38,38,0.22);
-  }
+  .avatar-btn:hover { transform: scale(1.05); border-color: var(--accent); box-shadow: 0 0 0 3px rgba(220,38,38,0.22); }
   .avatar-btn:hover .edit-overlay { opacity: 1; }
-  .avatar-btn.drag-over {
-    border-color: var(--gold);
-    box-shadow: 0 0 0 3px rgba(251,191,36,0.25);
-  }
+  .avatar-btn.drag-over { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(251,191,36,0.25); }
   .avatar-btn::after {
-    content: "✎";
-    position: absolute; top: 3px; right: 3px;
-    width: 18px; height: 18px; line-height: 18px;
-    text-align: center; font-size: 10px; font-weight: 800;
-    background: var(--accent); color: #fff;
-    border-radius: 50%; pointer-events: none;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.55);
+    content: "✎"; position: absolute; top: 3px; right: 3px;
+    width: 18px; height: 18px; line-height: 18px; text-align: center;
+    font-size: 10px; font-weight: 800; background: var(--accent); color: #fff;
+    border-radius: 50%; pointer-events: none; box-shadow: 0 2px 6px rgba(0,0,0,0.55);
     opacity: 0.9;
   }
-  .avatar-btn.lg::after {
-    width: 22px; height: 22px; line-height: 22px; font-size: 12px;
-  }
+  .avatar-btn.lg::after { width: 22px; height: 22px; line-height: 22px; font-size: 12px; }
   .crown-ribbon {
     position: absolute; bottom: 3px; left: 3px;
-    background: rgba(15,15,19,0.88);
-    border: 1px solid var(--gold);
-    color: var(--gold);
-    font-size: 13px;
-    width: 22px; height: 22px; line-height: 20px;
-    text-align: center;
-    border-radius: 6px;
-    pointer-events: none;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+    background: rgba(15,15,19,0.88); border: 1px solid var(--gold); color: var(--gold);
+    font-size: 13px; width: 22px; height: 22px; line-height: 20px; text-align: center;
+    border-radius: 6px; pointer-events: none; box-shadow: 0 2px 6px rgba(0,0,0,0.6);
   }
-  .avatar-btn.lg .crown-ribbon {
-    width: 26px; height: 26px; line-height: 24px; font-size: 15px; border-radius: 8px;
-  }
+  .avatar-btn.lg .crown-ribbon { width: 26px; height: 26px; line-height: 24px; font-size: 15px; border-radius: 8px; }
 
-  footer {
-    text-align: center; color: var(--muted); font-size: 0.78rem;
-    margin-top: 22px; line-height: 1.6;
-  }
+  footer { text-align: center; color: var(--muted); font-size: 0.78rem; margin-top: 22px; line-height: 1.6; }
 
-  /* Crop Modal */
   .modal-backdrop {
-    position: fixed; inset: 0;
-    background: rgba(0,0,0,0.86);
-    backdrop-filter: blur(6px);
-    display: none;
-    align-items: center; justify-content: center;
-    z-index: 1000; padding: 14px;
+    position: fixed; inset: 0; background: rgba(0,0,0,0.86);
+    backdrop-filter: blur(6px); display: none;
+    align-items: center; justify-content: center; z-index: 1000; padding: 14px;
   }
   .modal-backdrop.show { display: flex; }
-
   .crop-modal {
     width: 100%; max-width: 420px;
     background: linear-gradient(180deg, #18181f, #121217);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 18px;
-    box-shadow: 0 24px 80px rgba(0,0,0,0.85);
+    border: 1px solid var(--border); border-radius: 18px;
+    padding: 18px; box-shadow: 0 24px 80px rgba(0,0,0,0.85);
+    max-height: 94vh; overflow-y: auto;
   }
-  .modal-header {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 12px; margin-bottom: 12px;
-  }
+  .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
   .modal-header h3 { font-size: 1rem; font-weight: 800; }
-  .icon-btn {
-    background: transparent; border: none; color: var(--muted);
-    font-size: 1.1rem; cursor: pointer; padding: 4px 8px; border-radius: 7px;
-  }
+  .icon-btn { background: transparent; border: none; color: var(--muted); font-size: 1.1rem; cursor: pointer; padding: 4px 8px; border-radius: 7px; }
   .icon-btn:hover { background: #22222b; color: var(--text); }
 
   .member-select {
-    width: 100%; margin-bottom: 12px;
-    background: #101015; color: var(--text);
-    border: 1px solid var(--border); border-radius: 10px;
-    padding: 9px 10px; font-size: 0.86rem; outline: none;
+    width: 100%; margin-bottom: 12px; background: #101015; color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px; font-size: 0.86rem; outline: none;
   }
   .member-select:focus { border-color: var(--accent); }
 
   .crop-stage {
-    position: relative;
-    width: 280px; height: 280px;
-    margin: 0 auto 12px;
-    background: #050506;
-    border-radius: 12px;
-    border: 2px solid var(--accent);
-    overflow: hidden;
-    cursor: grab;
-    user-select: none;
-    touch-action: none;
+    position: relative; width: 280px; height: 280px; margin: 0 auto 12px;
+    background: #050506; border-radius: 12px; border: 2px solid var(--accent);
+    overflow: hidden; cursor: grab; user-select: none; touch-action: none;
   }
   .crop-stage:active { cursor: grabbing; }
-  .crop-stage img {
-    position: absolute; top: 0; left: 0;
-    transform-origin: 0 0;
-    pointer-events: none;
-    will-change: transform;
-    display: none;
-  }
+  .crop-stage img { position: absolute; top: 0; left: 0; transform-origin: 0 0; pointer-events: none; will-change: transform; display: none; }
   .crop-stage .grid-overlay {
     position: absolute; inset: 0; pointer-events: none;
     background:
@@ -443,11 +326,9 @@
       linear-gradient(to bottom, transparent 33.2%, rgba(255,255,255,0.14) 33.2%, rgba(255,255,255,0.14) 33.5%, transparent 33.5%, transparent 66.5%, rgba(255,255,255,0.14) 66.5%, rgba(255,255,255,0.14) 66.8%, transparent 66.8%);
   }
   .crop-stage .empty-msg {
-    position: absolute; inset: 0;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: 8px; padding: 20px; text-align: center;
-    color: var(--muted); font-size: 0.82rem; line-height: 1.5;
-    pointer-events: none;
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 8px; padding: 20px;
+    text-align: center; color: var(--muted); font-size: 0.82rem; line-height: 1.5; pointer-events: none;
   }
   .crop-stage .empty-msg strong { color: var(--text); }
 
@@ -455,36 +336,39 @@
   .pick-actions .btn { flex: 1; justify-content: center; padding: 9px 10px; }
 
   .zoom-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-  .zoom-row label {
-    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.7px;
-    color: var(--muted); font-weight: 700; white-space: nowrap;
-  }
+  .zoom-row label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); font-weight: 700; white-space: nowrap; }
   .zoom-row input[type="range"] { flex: 1; accent-color: var(--accent); }
-  .zoom-val {
-    font-size: 0.78rem; color: var(--muted); width: 42px; text-align: right;
-    font-variant-numeric: tabular-nums;
-  }
+  .zoom-val { font-size: 0.78rem; color: var(--muted); width: 42px; text-align: right; font-variant-numeric: tabular-nums; }
 
-  .hint {
-    font-size: 0.74rem; color: var(--muted); text-align: center;
-    margin-bottom: 12px; line-height: 1.4;
-  }
+  .hint { font-size: 0.74rem; color: var(--muted); text-align: center; margin-bottom: 12px; line-height: 1.4; }
 
-  .modal-actions { display: flex; gap: 8px; }
-  .modal-actions .btn { flex: 1; justify-content: center; padding: 10px; font-size: 0.84rem; }
-  .btn-primary {
-    background: linear-gradient(135deg, #b91c1c, #dc2626);
-    border-color: #ef4444; color: #fff;
-  }
+  .modal-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .modal-actions .btn { flex: 1; justify-content: center; padding: 9px 10px; font-size: 0.82rem; min-width: 90px; }
+  .btn-primary { background: linear-gradient(135deg, #b91c1c, #dc2626); border-color: #ef4444; color: #fff; }
   .btn-primary:hover { background: linear-gradient(135deg, #dc2626, #ef4444); }
   .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-gold { background: rgba(251,191,36,0.14); border-color: rgba(251,191,36,0.55); color: var(--gold); }
+  .btn-gold:hover { background: rgba(251,191,36,0.22); border-color: var(--gold); }
+
+  .gh-field { margin-bottom: 10px; }
+  .gh-field label { display: block; font-size: 0.74rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 4px; }
+  .gh-field input {
+    width: 100%; background: #101015; color: var(--text);
+    border: 1px solid var(--border); border-radius: 9px; padding: 9px 10px; font-size: 0.84rem; outline: none;
+  }
+  .gh-field input:focus { border-color: var(--accent); }
+  .gh-status {
+    font-size: 0.78rem; color: var(--muted); background: #101015;
+    border: 1px solid var(--border); border-radius: 9px;
+    padding: 9px 10px; margin-top: 8px; line-height: 1.45;
+    max-height: 110px; overflow-y: auto; white-space: pre-wrap;
+  }
 
   .toast {
     position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
-    background: #1b1b23; border: 1px solid var(--border);
-    color: var(--text); padding: 10px 16px; border-radius: 10px;
-    font-size: 0.84rem; font-weight: 600; opacity: 0; pointer-events: none;
-    transition: 0.22s; z-index: 1200;
+    background: #1b1b23; border: 1px solid var(--border); color: var(--text);
+    padding: 10px 16px; border-radius: 10px; font-size: 0.84rem; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: 0.22s; z-index: 1200;
     box-shadow: 0 10px 30px rgba(0,0,0,0.6);
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -515,8 +399,9 @@
       </div>
     </div>
     <div class="top-actions">
-      <button class="btn" id="exportBtn" title="Download static HTML with images baked in">⬇ Export HTML</button>
-      <button class="btn btn-danger" id="resetBtn" title="Remove all custom avatars">🗑 Reset Images</button>
+      <button class="btn btn-github" id="ghSyncBtn" title="Push cropped avatars to GitHub for everyone">☁️ Sync to GitHub</button>
+      <button class="btn" id="exportBtn" title="Download standalone HTML with images baked in">⬇ Export HTML</button>
+      <button class="btn btn-danger" id="resetBtn" title="Remove local custom avatars">🗑 Reset Local</button>
     </div>
   </div>
 
@@ -525,7 +410,7 @@
       <div class="hero-title">
         CLAN ROSTER <span class="tag">[PTSD]</span>
       </div>
-      <div class="hero-sub">Click any player square to upload a screenshot/file and crop it to a square.</div>
+      <div class="hero-sub">Click any player square to upload/crop a square image. Sync to GitHub to show it to everyone.</div>
     </div>
     <div class="stats">
       <div class="stat"><div class="label">Members</div><div class="val" id="statMembers">30</div></div>
@@ -535,7 +420,6 @@
     </div>
   </div>
 
-  <!-- Leader Spotlight -->
   <div class="leader-spotlight" id="leaderSpotlight"></div>
 
   <div class="section-label">🏆 Top 3 Killers This Roster</div>
@@ -572,7 +456,7 @@
   </div>
 
   <footer>
-    Click any square to edit its image • Drag &amp; drop or <strong>Ctrl+V</strong> works too • Crop is locked to a square
+    Click any square to edit • Images sync to <code>avatars/&lt;Name&gt;.png</code> on GitHub • Drag &amp; drop or Ctrl+V supported
   </footer>
 </div>
 
@@ -590,7 +474,7 @@
 
     <div class="crop-stage" id="cropStage">
       <div class="empty-msg" id="emptyMsg">
-        <strong>No custom image yet</strong>
+        <strong>No custom image loaded</strong>
         Choose a file or press <strong>Ctrl+V</strong> to paste a screenshot.
       </div>
       <img id="cropImg" alt="" />
@@ -607,12 +491,52 @@
       <span class="zoom-val" id="zoomVal">100%</span>
     </div>
 
-    <div class="hint">Drag image to position • Scroll wheel or slider to zoom • Square crop only</div>
+    <div class="hint">Drag to position • Scroll or slider to zoom • Square crop only</div>
 
     <div class="modal-actions">
       <button class="btn btn-danger" id="removeBtn">Remove</button>
+      <button class="btn" id="downloadPngBtn" disabled>⬇ PNG</button>
       <button class="btn" id="cancelBtn">Cancel</button>
       <button class="btn btn-primary" id="saveBtn" disabled>Save Square</button>
+    </div>
+  </div>
+</div>
+
+<!-- GitHub Sync Modal -->
+<div class="modal-backdrop" id="ghModal">
+  <div class="crop-modal">
+    <div class="modal-header">
+      <h3>☁️ Sync Avatars to GitHub</h3>
+      <button class="icon-btn" id="ghClose" title="Close">✕</button>
+    </div>
+
+    <div class="hint" style="text-align:left; margin-bottom:12px;">
+      Uploads all edited avatars to <code>avatars/&lt;PlayerName&gt;.png</code> in your repository so everyone sees them on GitHub Pages.<br><br>
+      Use a <strong>Fine-grained token</strong> with <strong>Contents: Read and write</strong> access to this one repo. Stored only in your browser.
+    </div>
+
+    <div class="gh-field">
+      <label>GitHub Username / Owner</label>
+      <input type="text" id="ghOwner" placeholder="e.g. dysolotl" />
+    </div>
+    <div class="gh-field">
+      <label>Repository Name</label>
+      <input type="text" id="ghRepo" placeholder="e.g. clan-roster" />
+    </div>
+    <div class="gh-field">
+      <label>Branch</label>
+      <input type="text" id="ghBranch" value="main" />
+    </div>
+    <div class="gh-field">
+      <label>Fine-grained Personal Access Token (repo contents write)</label>
+      <input type="password" id="ghToken" placeholder="github_pat_..." />
+    </div>
+
+    <div class="gh-status" id="ghStatus">Ready. Click "Push Avatars" to upload.</div>
+
+    <div class="modal-actions" style="margin-top:12px;">
+      <button class="btn" id="ghCancelBtn">Close</button>
+      <button class="btn btn-gold" id="ghPushBtn">⬆ Push Avatars</button>
     </div>
   </div>
 </div>
@@ -623,7 +547,6 @@
 (function () {
   "use strict";
 
-  // ─── 30 Members (including Clan Leader Cnidaria) ───
   const MEMBERS = [
     { name: "Cnidaria",            level: 124, kills: 5332, streak: 44,  isLeader: true  },
     { name: "Mydad_left19",        level: 206, kills: 7090, streak: 5,   isLeader: false },
@@ -660,8 +583,10 @@
   const LEADER = MEMBERS.find(function (m) { return m.isLeader; }) || MEMBERS[0];
 
   const STORAGE_PREFIX = "ptsd_roster_img_";
+  const GH_CONFIG_KEY = "ptsd_gh_config";
   const memFallback = {};
-  const customImages = {};
+  const customImages = {};   // local edited (data URLs)
+  const repoImages = {};     // confirmed existing on GitHub avatars/<name>.png
 
   function storageGet(key) {
     try { return localStorage.getItem(key); }
@@ -680,6 +605,10 @@
     return String(s)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function avatarRepoPath(name) {
+    return "avatars/" + name + ".png";
   }
 
   function defaultAvatar(name) {
@@ -710,13 +639,35 @@
   }
 
   function getMemberImage(name) {
-    return customImages[name] || defaultAvatar(name);
+    // Priority: local unsaved edit -> GitHub repo avatar -> initial letter
+    if (customImages[name]) return customImages[name];
+    if (repoImages[name]) return repoImages[name];
+    return defaultAvatar(name);
   }
 
+  // Load local saved images
   MEMBERS.forEach(function (m) {
     const saved = storageGet(STORAGE_PREFIX + m.name);
     if (saved) customImages[m.name] = saved;
   });
+
+  // Probe GitHub avatars/<Name>.png (works on GitHub Pages for everyone)
+  function probeRepoAvatars() {
+    MEMBERS.forEach(function (m) {
+      const test = new Image();
+      test.onload = function () {
+        // Only use repo image if user has no newer local edit queued
+        if (!customImages[m.name]) {
+          repoImages[m.name] = avatarRepoPath(m.name) + "?v=" + Date.now();
+          updateMemberImage(m.name, repoImages[m.name]);
+        }
+      };
+      test.onerror = function () {
+        // 404 -> no repo avatar yet, keep local/default
+      };
+      test.src = avatarRepoPath(m.name) + "?probe=" + Date.now();
+    });
+  }
 
   const $ = function (id) { return document.getElementById(id); };
   const leaderSpotlight = $("leaderSpotlight");
@@ -742,13 +693,24 @@
   const zoomSlider = $("zoomSlider");
   const zoomVal = $("zoomVal");
   const removeBtn = $("removeBtn");
+  const downloadPngBtn = $("downloadPngBtn");
   const cancelBtn = $("cancelBtn");
   const saveBtn = $("saveBtn");
   const toastEl = $("toast");
   const exportBtn = $("exportBtn");
   const resetBtn = $("resetBtn");
 
-  // Stats across all 30 members
+  const ghSyncBtn = $("ghSyncBtn");
+  const ghModal = $("ghModal");
+  const ghClose = $("ghClose");
+  const ghCancelBtn = $("ghCancelBtn");
+  const ghOwner = $("ghOwner");
+  const ghRepo = $("ghRepo");
+  const ghBranch = $("ghBranch");
+  const ghToken = $("ghToken");
+  const ghStatus = $("ghStatus");
+  const ghPushBtn = $("ghPushBtn");
+
   const sortedByKills = MEMBERS.slice().sort(function (a, b) { return b.kills - a.kills; });
   const totalKills = MEMBERS.reduce(function (sum, m) { return sum + m.kills; }, 0);
   const avgKills = Math.round(totalKills / MEMBERS.length);
@@ -759,7 +721,6 @@
   statAvg.textContent = avgKills.toLocaleString();
   statStreak.textContent = bestStreak;
 
-  // Dropdown
   MEMBERS.slice().sort(function (a, b) { return a.name.localeCompare(b.name); })
     .forEach(function (m) {
       const opt = document.createElement("option");
@@ -768,7 +729,6 @@
       memberSelect.appendChild(opt);
     });
 
-  // Leader Spotlight
   function renderLeader() {
     const imgSrc = getMemberImage(LEADER.name);
     leaderSpotlight.innerHTML =
@@ -791,7 +751,6 @@
       '</div>';
   }
 
-  // Podium (Top 3 Killers)
   function renderPodium() {
     const top3 = sortedByKills.slice(0, 3);
     const medalClass = ["p1", "p2", "p3"];
@@ -820,7 +779,6 @@
     }).join("");
   }
 
-  // Table
   function getFilteredSorted() {
     const q = searchInput.value.trim().toLowerCase();
     const sortBy = sortSelect.value;
@@ -901,33 +859,21 @@
     }
   }
 
-  // Crop modal state
   const STAGE = 280;
   const OUT = 180;
 
   const crop = {
-    member: null,
-    imgEl: null,
-    nw: 0,
-    nh: 0,
-    baseScale: 1,
-    zoom: 1,
-    scale: 1,
-    ox: 0,
-    oy: 0,
-    hasImage: false,
-    dragging: false,
-    dragStartX: 0,
-    dragStartY: 0,
-    dragStartOx: 0,
-    dragStartOy: 0
+    member: null, imgEl: null, nw: 0, nh: 0,
+    baseScale: 1, zoom: 1, scale: 1, ox: 0, oy: 0,
+    hasImage: false, dragging: false,
+    dragStartX: 0, dragStartY: 0, dragStartOx: 0, dragStartOy: 0
   };
 
   function showToast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add("show");
     clearTimeout(showToast._t);
-    showToast._t = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
+    showToast._t = setTimeout(function () { toastEl.classList.remove("show"); }, 2400);
   }
 
   function stageSize() {
@@ -946,16 +892,15 @@
     zoomSlider.value = 1;
     zoomVal.textContent = "100%";
     saveBtn.disabled = true;
+    downloadPngBtn.disabled = true;
   }
 
   function clampPan() {
     const S = stageSize();
     const w = crop.nw * crop.scale;
     const h = crop.nh * crop.scale;
-    const minX = S - w;
-    const maxX = 0;
-    const minY = S - h;
-    const maxY = 0;
+    const minX = S - w, maxX = 0;
+    const minY = S - h, maxY = 0;
     if (crop.ox > maxX) crop.ox = maxX;
     if (crop.ox < minX) crop.ox = minX;
     if (crop.oy > maxY) crop.oy = maxY;
@@ -1012,7 +957,7 @@
       zoomSlider.value = 1;
       zoomVal.textContent = "100%";
       saveBtn.disabled = false;
-
+      downloadPngBtn.disabled = false;
       applyTransform();
     };
     img.onerror = function () {
@@ -1028,9 +973,9 @@
     modalTitle.textContent = (isLdr ? "👑 Edit Leader Avatar — " : "Edit Avatar — ") + name;
     if (memberSelect.value !== name) memberSelect.value = name;
 
-    const saved = customImages[name];
-    if (saved) {
-      loadImageSource(saved);
+    const currentSrc = customImages[name] || repoImages[name];
+    if (currentSrc) {
+      loadImageSource(currentSrc);
     } else {
       resetCropState();
     }
@@ -1041,7 +986,7 @@
     modal.classList.add("show");
     loadMemberIntoModal(name);
 
-    if (autoPickFile && !customImages[name]) {
+    if (autoPickFile && !customImages[name] && !repoImages[name]) {
       fileInput.value = "";
       fileInput.click();
     }
@@ -1062,6 +1007,25 @@
     reader.readAsDataURL(file);
   }
 
+  function makeCroppedDataUrl() {
+    if (!crop.member || !crop.hasImage || !crop.imgEl) return null;
+    const S = stageSize();
+    const canvas = document.createElement("canvas");
+    canvas.width = OUT;
+    canvas.height = OUT;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#111";
+    ctx.fillRect(0, 0, OUT, OUT);
+
+    const sx = -crop.ox / crop.scale;
+    const sy = -crop.oy / crop.scale;
+    const sw = S / crop.scale;
+    const sh = S / crop.scale;
+
+    ctx.drawImage(crop.imgEl, sx, sy, sw, sh, 0, 0, OUT, OUT);
+    return canvas.toDataURL("image/png");
+  }
+
   // Click any avatar square
   document.addEventListener("click", function (e) {
     const btn = e.target.closest ? e.target.closest(".avatar-btn") : null;
@@ -1072,13 +1036,10 @@
     }
   });
 
-  // Drag & drop onto avatar squares
+  // Drag & drop onto squares
   document.addEventListener("dragover", function (e) {
     const btn = e.target.closest ? e.target.closest(".avatar-btn") : null;
-    if (btn) {
-      e.preventDefault();
-      btn.classList.add("drag-over");
-    }
+    if (btn) { e.preventDefault(); btn.classList.add("drag-over"); }
   });
   document.addEventListener("dragleave", function (e) {
     const btn = e.target.closest ? e.target.closest(".avatar-btn") : null;
@@ -1123,6 +1084,7 @@
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && modal.classList.contains("show")) closeCropModal();
+    if (e.key === "Escape" && ghModal.classList.contains("show")) ghModal.classList.remove("show");
   });
 
   memberSelect.addEventListener("change", function () {
@@ -1175,55 +1137,60 @@
   });
 
   saveBtn.addEventListener("click", function () {
-    if (!crop.member || !crop.hasImage || !crop.imgEl) return;
-    const S = stageSize();
-    const canvas = document.createElement("canvas");
-    canvas.width = OUT;
-    canvas.height = OUT;
-    const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#111";
-    ctx.fillRect(0, 0, OUT, OUT);
-
-    const sx = -crop.ox / crop.scale;
-    const sy = -crop.oy / crop.scale;
-    const sw = S / crop.scale;
-    const sh = S / crop.scale;
-
+    if (!crop.member || !crop.hasImage) return;
     try {
-      ctx.drawImage(crop.imgEl, sx, sy, sw, sh, 0, 0, OUT, OUT);
-      const dataUrl = canvas.toDataURL("image/png");
+      const dataUrl = makeCroppedDataUrl();
+      if (!dataUrl) return;
       customImages[crop.member] = dataUrl;
       storageSet(STORAGE_PREFIX + crop.member, dataUrl);
       updateMemberImage(crop.member, dataUrl);
-      showToast("Saved square for " + crop.member);
+      showToast("Saved square for " + crop.member + " (local) — click Sync to GitHub to share");
       closeCropModal();
     } catch (err) {
       showToast("Could not crop image");
     }
   });
 
+  downloadPngBtn.addEventListener("click", function () {
+    if (!crop.member || !crop.hasImage) return;
+    try {
+      const dataUrl = makeCroppedDataUrl();
+      if (!dataUrl) return;
+      const a = document.createElement("a");
+      a.href = dataUrl;
+      a.download = crop.member + ".png";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast("Downloaded " + crop.member + ".png");
+    } catch (err) {
+      showToast("Could not download PNG");
+    }
+  });
+
   removeBtn.addEventListener("click", function () {
     if (!crop.member) return;
     delete customImages[crop.member];
+    delete repoImages[crop.member];
     storageRemove(STORAGE_PREFIX + crop.member);
     updateMemberImage(crop.member, defaultAvatar(crop.member));
-    showToast("Removed custom image for " + crop.member);
+    showToast("Removed custom image for " + crop.member + " (local)");
     closeCropModal();
   });
 
   resetBtn.addEventListener("click", function () {
-    if (!confirm("Remove all custom avatar images?")) return;
+    if (!confirm("Remove all local custom avatar edits?")) return;
     MEMBERS.forEach(function (m) {
       delete customImages[m.name];
       storageRemove(STORAGE_PREFIX + m.name);
-      updateMemberImage(m.name, defaultAvatar(m.name));
+      updateMemberImage(m.name, getMemberImage(m.name));
     });
-    showToast("All custom images reset");
+    showToast("Local edits reset");
   });
 
   exportBtn.addEventListener("click", function () {
     const clone = document.documentElement.cloneNode(true);
-    clone.querySelectorAll("#cropModal, #fileInput, .toast, script").forEach(function (el) {
+    clone.querySelectorAll("#cropModal, #ghModal, #fileInput, .toast, script").forEach(function (el) {
       el.remove();
     });
     const originalImgs = document.querySelectorAll("img[data-member-img]");
@@ -1247,18 +1214,156 @@
     const blob = new Blob([htmlOut], { type: "text/html" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "roster_export.html";
+    a.download = "index.html";
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
-    showToast("Exported roster_export.html");
+    showToast("Exported index.html with images baked in");
+  });
+
+  // ─── GitHub Sync ───
+  function loadGhConfig() {
+    try {
+      const raw = storageGet(GH_CONFIG_KEY);
+      if (!raw) return;
+      const cfg = JSON.parse(raw);
+      if (cfg.owner) ghOwner.value = cfg.owner;
+      if (cfg.repo) ghRepo.value = cfg.repo;
+      if (cfg.branch) ghBranch.value = cfg.branch;
+      if (cfg.token) ghToken.value = cfg.token;
+    } catch (e) {}
+  }
+
+  function saveGhConfig() {
+    try {
+      storageSet(GH_CONFIG_KEY, JSON.stringify({
+        owner: ghOwner.value.trim(),
+        repo: ghRepo.value.trim(),
+        branch: ghBranch.value.trim() || "main",
+        token: ghToken.value.trim()
+      }));
+    } catch (e) {}
+  }
+
+  function ghLog(msg) {
+    ghStatus.textContent += "\n" + msg;
+    ghStatus.scrollTop = ghStatus.scrollHeight;
+  }
+
+  async function githubUploadFile(owner, repo, branch, path, dataUrl, message) {
+    const token = ghToken.value.trim();
+    const base64 = dataUrl.split(",")[1];
+    const apiUrl = "https://api.github.com/repos/" + encodeURIComponent(owner) + "/" +
+      encodeURIComponent(repo) + "/contents/" + path;
+    const headers = {
+      "Authorization": "Bearer " + token,
+      "Accept": "application/vnd.github+json",
+      "Content-Type": "application/json"
+    };
+
+    // Check existing SHA
+    let sha = null;
+    const getRes = await fetch(apiUrl + "?ref=" + encodeURIComponent(branch), { headers: headers });
+    if (getRes.status === 200) {
+      const j = await getRes.json();
+      sha = j.sha || null;
+    } else if (getRes.status !== 404) {
+      const txt = await getRes.text();
+      throw new Error("GET " + path + " failed (" + getRes.status + "): " + txt);
+    }
+
+    const body = {
+      message: message || ("Update " + path),
+      content: base64,
+      branch: branch
+    };
+    if (sha) body.sha = sha;
+
+    const putRes = await fetch(apiUrl, {
+      method: "PUT",
+      headers: headers,
+      body: JSON.stringify(body)
+    });
+    if (!putRes.ok) {
+      const txt = await putRes.text();
+      throw new Error("PUT " + path + " failed (" + putRes.status + "): " + txt);
+    }
+  }
+
+  ghSyncBtn.addEventListener("click", function () {
+    loadGhConfig();
+    ghStatus.textContent = "Ready. Click 'Push Avatars' to upload cropped squares to avatars/.";
+    ghModal.classList.add("show");
+  });
+  ghClose.addEventListener("click", function () { ghModal.classList.remove("show"); });
+  ghCancelBtn.addEventListener("click", function () { ghModal.classList.remove("show"); });
+  ghModal.addEventListener("click", function (e) {
+    if (e.target === ghModal) ghModal.classList.remove("show");
+  });
+
+  ghPushBtn.addEventListener("click", async function () {
+    const owner = ghOwner.value.trim();
+    const repo = ghRepo.value.trim();
+    const branch = ghBranch.value.trim() || "main";
+    const token = ghToken.value.trim();
+
+    if (!owner || !repo || !token) {
+      ghStatus.textContent = "⚠️ Please fill in Owner, Repository, and Token.";
+      return;
+    }
+    saveGhConfig();
+
+    // Collect images: all local customImages, or if none, all current repo/default avatars
+    const toUpload = [];
+    MEMBERS.forEach(function (m) {
+      if (customImages[m.name]) {
+        toUpload.push({ name: m.name, dataUrl: customImages[m.name] });
+      }
+    });
+
+    if (toUpload.length === 0) {
+      ghStatus.textContent = "No local edited avatars found. Edit/crop at least one square first, then push.";
+      return;
+    }
+
+    ghPushBtn.disabled = true;
+    ghStatus.textContent = "Starting upload of " + toUpload.length + " avatar(s)...";
+
+    let okCount = 0;
+    let failCount = 0;
+    for (let i = 0; i < toUpload.length; i++) {
+      const item = toUpload[i];
+      try {
+        ghLog("⬆ Uploading avatars/" + item.name + ".png (" + (i + 1) + "/" + toUpload.length + ")...");
+        await githubUploadFile(owner, repo, branch, avatarRepoPath(item.name), item.dataUrl,
+          "Update avatar " + item.name);
+        okCount++;
+        ghLog("✅ Uploaded " + item.name + ".png");
+      } catch (err) {
+        failCount++;
+        ghLog("❌ " + item.name + ": " + err.message);
+      }
+    }
+
+    ghStatus.textContent += "\nDone: " + okCount + " uploaded, " + failCount + " failed. GitHub Pages rebuilds in ~1 minute.";
+    showToast("GitHub sync finished: " + okCount + " uploaded");
+    ghPushBtn.disabled = false;
+
+    if (okCount > 0) {
+      // Mark them as repo images too
+      toUpload.forEach(function (item) {
+        repoImages[item.name] = avatarRepoPath(item.name) + "?v=" + Date.now();
+      });
+    }
   });
 
   searchInput.addEventListener("input", renderTable);
   sortSelect.addEventListener("change", renderTable);
 
+  // Initial render + check GitHub repo for shared avatars
   renderAll();
+  probeRepoAvatars();
 })();
 </script>
 </body>

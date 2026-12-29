@@ -94,13 +94,18 @@
     gap: 18px; flex-wrap: wrap;
     background: linear-gradient(90deg, rgba(251,191,36,0.14), rgba(20,20,26,0.94) 55%, rgba(20,20,26,0.94));
     border: 1px solid rgba(251, 191, 36, 0.55);
-    border-radius: 18px; padding: 18px 22px; margin-bottom: 20px;
+    border-radius: 18px;
+    padding: 18px 22px;
+    margin-bottom: 20px;
     box-shadow: 0 10px 40px rgba(251, 191, 36, 0.08);
-    position: relative; overflow: hidden;
+    position: relative;
+    overflow: hidden;
   }
   .leader-spotlight::after {
-    content: "👑"; position: absolute; right: 18px; top: 50%;
-    transform: translateY(-50%); font-size: 5.5rem; opacity: 0.07; pointer-events: none;
+    content: "👑";
+    position: absolute; right: 18px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 5.5rem; opacity: 0.07; pointer-events: none;
   }
   .leader-info { display: flex; align-items: center; gap: 16px; position: relative; z-index: 1; }
   .leader-badge {
@@ -142,7 +147,9 @@
     background: linear-gradient(180deg, #17171e, #111116);
     border: 1px solid var(--border); border-radius: 16px;
     padding: 18px 16px; text-align: center; position: relative;
+    transition: transform 0.18s, border-color 0.18s;
   }
+  .podium-card:hover { transform: translateY(-3px); }
   .podium-card .medal { font-size: 1.5rem; margin-bottom: 8px; }
   .podium-card .player-line {
     display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 10px;
@@ -183,6 +190,7 @@
     border: 1px solid var(--border); border-radius: 9px;
     padding: 8px 10px; font-size: 0.82rem; outline: none;
   }
+  .controls input:focus, .controls select:focus { border-color: var(--accent); }
 
   .table-wrap { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; min-width: 720px; }
@@ -194,7 +202,7 @@
     border-bottom: 1px solid var(--border);
   }
   thead th.center, tbody td.center { text-align: center; }
-  tbody tr { border-bottom: 1px solid rgba(42,42,53,0.55); }
+  tbody tr { border-bottom: 1px solid rgba(42,42,53,0.55); transition: background 0.12s; }
   tbody tr:last-child { border-bottom: none; }
   tbody tr:hover { background: rgba(220,38,38,0.06); }
   tbody td { padding: 10px 14px; font-size: 0.9rem; vertical-align: middle; }
@@ -230,7 +238,7 @@
   .kills-num { color: var(--gold); font-weight: 800; font-variant-numeric: tabular-nums; }
   .streak-num { color: var(--green); font-weight: 800; font-variant-numeric: tabular-nums; }
 
-  /* Strictly read-only avatar square */
+  /* Read-only avatar square */
   .avatar-box {
     position: relative;
     width: 52px; height: 52px;
@@ -240,20 +248,17 @@
     overflow: hidden;
     flex-shrink: 0;
     display: block;
-    pointer-events: none;
-    user-select: none;
   }
   .avatar-box.lg { width: 78px; height: 78px; border-radius: 15px; }
   .avatar-box.leader-av { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.25); }
   .avatar-box img {
     width: 100%; height: 100%; object-fit: cover; display: block;
-    pointer-events: none; user-select: none; -webkit-user-drag: none;
   }
   .crown-ribbon {
     position: absolute; bottom: 3px; left: 3px;
     background: rgba(15,15,19,0.88); border: 1px solid var(--gold); color: var(--gold);
     font-size: 13px; width: 22px; height: 22px; line-height: 20px; text-align: center;
-    border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+    border-radius: 6px; pointer-events: none; box-shadow: 0 2px 6px rgba(0,0,0,0.6);
   }
   .avatar-box.lg .crown-ribbon { width: 26px; height: 26px; line-height: 24px; font-size: 15px; border-radius: 8px; }
 
@@ -287,8 +292,10 @@
 
   <div class="hero">
     <div class="hero-left">
-      <div class="hero-title">CLAN ROSTER <span class="tag">[PTSD]</span></div>
-      <div class="hero-sub">Read-only clan leaderboard. Images are served from the <code>avatars/</code> folder.</div>
+      <div class="hero-title">
+        CLAN ROSTER <span class="tag">[PTSD]</span>
+      </div>
+      <div class="hero-sub">Official member leaderboard and clan statistics.</div>
     </div>
     <div class="stats">
       <div class="stat"><div class="label">Members</div><div class="val" id="statMembers">30 / 30</div></div>
@@ -334,7 +341,7 @@
   </div>
 
   <footer>
-    CN PRO [PTSD] • Static roster • Add or replace <code>avatars/&lt;Username&gt;.png</code> in the repository to change pictures
+    CN PRO [PTSD] • Read-only roster • Avatars loaded from <code>avatars/&lt;Username&gt;.png</code>
   </footer>
 </div>
 
@@ -342,41 +349,42 @@
 (function () {
   "use strict";
 
-  // Image paths are explicitly set in code — no in-browser editing.
   const MEMBERS = [
-    { name: "Cnidaria",            level: 124, kills: 5332, streak: 44,  isLeader: true,  img: "avatars/Cnidaria.png" },
-    { name: "Mydad_left19",        level: 206, kills: 7090, streak: 5,   isLeader: false, img: "avatars/Mydad_left19.png" },
-    { name: "Catsunshine1223",     level: 170, kills: 5684, streak: 101, isLeader: false, img: "avatars/Catsunshine1223.png" },
-    { name: "hanli1161",           level: 309, kills: 5498, streak: 15,  isLeader: false, img: "avatars/hanli1161.png" },
-    { name: "FxdedFxde",           level: 113, kills: 3563, streak: 3,   isLeader: false, img: "avatars/FxdedFxde.png" },
-    { name: "Yo_dadgoofy",         level: 146, kills: 3207, streak: 1,   isLeader: false, img: "avatars/Yo_dadgoofy.png" },
-    { name: "Dekkx4329",           level: 144, kills: 2789, streak: 3,   isLeader: false, img: "avatars/Dekkx4329.png" },
-    { name: "dysolotl",            level: 204, kills: 2783, streak: 6,   isLeader: false, img: "avatars/dysolotl.png" },
-    { name: "Shibuyag0",           level: 111, kills: 2603, streak: 7,   isLeader: false, img: "avatars/Shibuyag0.png" },
-    { name: "isgjzn2",             level: 160, kills: 2503, streak: 0,   isLeader: false, img: "avatars/isgjzn2.png" },
-    { name: "Bobole676767",        level: 214, kills: 2359, streak: 4,   isLeader: false, img: "avatars/Bobole676767.png" },
-    { name: "meowmeow10878",       level: 97,  kills: 2316, streak: 1,   isLeader: false, img: "avatars/meowmeow10878.png" },
-    { name: "b1llyc0re",           level: 140, kills: 2238, streak: 1,   isLeader: false, img: "avatars/b1llyc0re.png" },
-    { name: "maiegeslvzb90",       level: 111, kills: 2016, streak: 4,   isLeader: false, img: "avatars/maiegeslvzb90.png" },
-    { name: "SemiGreatNate",       level: 96,  kills: 1953, streak: 1,   isLeader: false, img: "avatars/SemiGreatNate.png" },
-    { name: "xianpalad",           level: 124, kills: 1866, streak: 3,   isLeader: false, img: "avatars/xianpalad.png" },
-    { name: "hourk14",             level: 159, kills: 1411, streak: 2,   isLeader: false, img: "avatars/hourk14.png" },
-    { name: "emobaconx",           level: 150, kills: 1320, streak: 0,   isLeader: false, img: "avatars/emobaconx.png" },
-    { name: "Raefofchange",        level: 106, kills: 1277, streak: 0,   isLeader: false, img: "avatars/Raefofchange.png" },
-    { name: "DXMYYB",              level: 76,  kills: 1089, streak: 0,   isLeader: false, img: "avatars/DXMYYB.png" },
-    { name: "maramdalo94",         level: 102, kills: 1052, streak: 0,   isLeader: false, img: "avatars/maramdalo94.png" },
-    { name: "idlesol",             level: 234, kills: 981,  streak: 0,   isLeader: false, img: "avatars/idlesol.png" },
-    { name: "XXXXXXXTNSAN",        level: 117, kills: 746,  streak: 5,   isLeader: false, img: "avatars/XXXXXXXTNSAN.png" },
-    { name: "concerto12345678",    level: 97,  kills: 664,  streak: 0,   isLeader: false, img: "avatars/concerto12345678.png" },
-    { name: "Dominatingthislobby", level: 99,  kills: 652,  streak: 6,   isLeader: false, img: "avatars/Dominatingthislobby.png" },
-    { name: "sarinhalindona12362", level: 124, kills: 534,  streak: 0,   isLeader: false, img: "avatars/sarinhalindona12362.png" },
-    { name: "overwatchislife67",   level: 95,  kills: 514,  streak: 6,   isLeader: false, img: "avatars/overwatchislife67.png" },
-    { name: "2130FFF",             level: 143, kills: 490,  streak: 0,   isLeader: false, img: "avatars/2130FFF.png" },
-    { name: "xiechumou114514",     level: 107, kills: 468,  streak: 0,   isLeader: false, img: "avatars/xiechumou114514.png" },
-    { name: "rbq114514ccb",        level: 141, kills: 387,  streak: 26,  isLeader: false, img: "avatars/rbq114514ccb.png" }
+    { name: "Mydad_left19",        level: 215, kills: 8012, streak: 1,   isLeader: false },
+    { name: "Cnidaria",            level: 128, kills: 5738, streak: 111, isLeader: true  },
+    { name: "Catsunshine1223",     level: 170, kills: 5684, streak: 101, isLeader: false },
+    { name: "hanli1161",           level: 311, kills: 5677, streak: 3,   isLeader: false },
+    { name: "FxdedFxde",           level: 115, kills: 3786, streak: 2,   isLeader: false },
+    { name: "dysolotl",            level: 211, kills: 3547, streak: 0,   isLeader: false },
+    { name: "Yo_dadgoofy",         level: 147, kills: 3337, streak: 3,   isLeader: false },
+    { name: "Dekkx4329",           level: 149, kills: 3322, streak: 0,   isLeader: false },
+    { name: "b1llyc0re",           level: 146, kills: 2892, streak: 0,   isLeader: false },
+    { name: "Bobole676767",        level: 217, kills: 2654, streak: 0,   isLeader: false },
+    { name: "Shibuyag0",           level: 111, kills: 2608, streak: 8,   isLeader: false },
+    { name: "isgjzn2",             level: 161, kills: 2579, streak: 0,   isLeader: false },
+    { name: "meowmeow10878",       level: 98,  kills: 2404, streak: 0,   isLeader: false },
+    { name: "SemiGreatNate",       level: 98,  kills: 2126, streak: 0,   isLeader: false },
+    { name: "maiegszvzb90",        level: 111, kills: 2035, streak: 7,   isLeader: false },
+    { name: "emobaconx",           level: 154, kills: 1909, streak: 8,   isLeader: false },
+    { name: "xianpalad",           level: 124, kills: 1866, streak: 3,   isLeader: false },
+    { name: "idlesol",             level: 242, kills: 1808, streak: 10,  isLeader: false },
+    { name: "hourk14",             level: 160, kills: 1523, streak: 0,   isLeader: false },
+    { name: "Raefofchange",        level: 106, kills: 1277, streak: 0,   isLeader: false },
+    { name: "maramdalo94",         level: 103, kills: 1109, streak: 0,   isLeader: false },
+    { name: "DXMYYB",              level: 76,  kills: 1102, streak: 2,   isLeader: false },
+    { name: "sarinhalindona12362", level: 128, kills: 969,  streak: 0,   isLeader: false },
+    { name: "concerto12345678",    level: 99,  kills: 932,  streak: 1,   isLeader: false },
+    { name: "XXXXXXXTNSAN",        level: 118, kills: 886,  streak: 0,   isLeader: false },
+    { name: "overwatchislife67",   level: 98,  kills: 849,  streak: 12,  isLeader: false },
+    { name: "Dominatingthislobby", level: 100, kills: 766,  streak: 17,  isLeader: false },
+    { name: "xiechumou114514",     level: 108, kills: 594,  streak: 2,   isLeader: false },
+    { name: "2130FFF",             level: 143, kills: 490,  streak: 0,   isLeader: false },
+    { name: "TripleT0912",         level: 105, kills: 314,  streak: 9,   isLeader: false }
   ];
 
   const LEADER = MEMBERS.find(function (m) { return m.isLeader; }) || MEMBERS[0];
+  const AVATAR_EXTS = [".png", ".jpg", ".jpeg", ".webp", ".gif"];
+  const avatarCache = {};
 
   function escapeHtml(s) {
     return String(s)
@@ -384,12 +392,15 @@
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
-  function fallbackAvatar(name) {
+  function defaultAvatar(name) {
     const initial = (name || "?").trim().charAt(0).toUpperCase();
     const palettes = [
-      ["#3b1212", "#7f1d1d"], ["#1e293b", "#334155"],
-      ["#2e1065", "#4c1d95"], ["#052e16", "#166534"],
-      ["#451a03", "#92400e"], ["#1c1917", "#3f3f46"]
+      ["#3b1212", "#7f1d1d"],
+      ["#1e293b", "#334155"],
+      ["#2e1065", "#4c1d95"],
+      ["#052e16", "#166534"],
+      ["#451a03", "#92400e"],
+      ["#1c1917", "#3f3f46"]
     ];
     let hash = 0;
     for (let i = 0; i < name.length; i++) hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
@@ -403,21 +414,42 @@
       '<rect width="120" height="120" fill="url(#g)"/>' +
       '<text x="60" y="65" text-anchor="middle" dominant-baseline="middle" ' +
       'font-family="Segoe UI,Arial,sans-serif" font-size="52" font-weight="800" fill="#f4f4f5">' +
-      escapeHtml(initial) + '</text></svg>';
+      escapeHtml(initial) +
+      '</text></svg>';
     return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
   }
 
-  function avatarImgTag(member, sizeClass, extra) {
-    const safeName = escapeHtml(member.name);
-    const safeSrc = escapeHtml(member.img);
-    const fb = fallbackAvatar(member.name).replace(/'/g, "%27");
-    return (
-      '<div class="avatar-box ' + sizeClass + (member.isLeader ? ' leader-av' : '') + '">' +
-        '<img src="' + safeSrc + '" alt="' + safeName + '" loading="lazy" ' +
-        'onerror="this.onerror=null;this.src=\'' + fb + '\'" />' +
-        (extra || '') +
-      '</div>'
-    );
+  function setAvatarImage(img, name) {
+    img.alt = name;
+    if (avatarCache[name]) {
+      img.src = avatarCache[name];
+      return;
+    }
+    let idx = 0;
+    function tryNext() {
+      if (idx >= AVATAR_EXTS.length) {
+        avatarCache[name] = defaultAvatar(name);
+        img.src = avatarCache[name];
+        return;
+      }
+      const candidate = "avatars/" + encodeURIComponent(name) + AVATAR_EXTS[idx++];
+      const test = new Image();
+      test.onload = function () {
+        avatarCache[name] = candidate;
+        img.src = candidate;
+      };
+      test.onerror = tryNext;
+      test.src = candidate;
+    }
+    tryNext();
+  }
+
+  function hydrateAvatars(root) {
+    const imgs = (root || document).querySelectorAll("img[data-avatar-name]");
+    imgs.forEach(function (img) {
+      const name = img.getAttribute("data-avatar-name");
+      if (name) setAvatarImage(img, name);
+    });
   }
 
   const $ = function (id) { return document.getElementById(id); };
@@ -445,7 +477,10 @@
   function renderLeader() {
     leaderSpotlight.innerHTML =
       '<div class="leader-info">' +
-        avatarImgTag(LEADER, "lg", '<span class="crown-ribbon">👑</span>') +
+        '<div class="avatar-box lg leader-av">' +
+          '<img data-avatar-name="' + escapeHtml(LEADER.name) + '" alt="" />' +
+          '<span class="crown-ribbon">👑</span>' +
+        '</div>' +
         '<div>' +
           '<div class="leader-badge">👑 Clan Leader</div>' +
           '<div class="leader-name">' + escapeHtml(LEADER.name) + '</div>' +
@@ -464,12 +499,15 @@
     const medalClass = ["p1", "p2", "p3"];
     const crown = ["👑", "🥈", "🥉"];
     podiumEl.innerHTML = top3.map(function (m, idx) {
-      const ribbon = m.isLeader ? '<span class="crown-ribbon">👑</span>' : '';
+      const leaderRibbon = m.isLeader ? '<span class="crown-ribbon">👑</span>' : '';
       return (
         '<div class="podium-card ' + medalClass[idx] + '">' +
           '<div class="medal">' + crown[idx] + ' #' + (idx + 1) + '</div>' +
           '<div class="player-line">' +
-            avatarImgTag(m, "lg", ribbon) +
+            '<div class="avatar-box lg ' + (m.isLeader ? 'leader-av' : '') + '">' +
+              '<img data-avatar-name="' + escapeHtml(m.name) + '" alt="" />' +
+              leaderRibbon +
+            '</div>' +
             '<div>' +
               '<div class="name">' + escapeHtml(m.name) + (m.isLeader ? ' 👑' : '') + '</div>' +
               '<div class="meta">' + (m.isLeader ? 'Clan Leader • ' : '') + 'Level ' + m.level + '</div>' +
@@ -518,14 +556,16 @@
       const rowCls = [];
       if (overallRank <= 3) rowCls.push("top-" + overallRank);
       if (m.isLeader) rowCls.push("is-leader");
-      const ribbon = m.isLeader ? '<span class="crown-ribbon">👑</span>' : '';
 
       return (
         '<tr class="' + rowCls.join(" ") + '">' +
           '<td class="rank-cell ' + rankCls + '">' + (m.isLeader ? "👑 " : "") + rankLabel + '</td>' +
           '<td>' +
             '<div class="player-cell">' +
-              avatarImgTag(m, "", ribbon) +
+              '<div class="avatar-box ' + (m.isLeader ? 'leader-av' : '') + '">' +
+                '<img data-avatar-name="' + escapeHtml(m.name) + '" alt="" />' +
+                (m.isLeader ? '<span class="crown-ribbon">👑</span>' : '') +
+              '</div>' +
               '<div>' +
                 '<div class="player-name">' +
                   escapeHtml(m.name) +
@@ -541,14 +581,21 @@
         '</tr>'
       );
     }).join("");
+
+    hydrateAvatars(rosterBody);
+  }
+
+  function renderAll() {
+    renderLeader();
+    renderPodium();
+    renderTable();
+    hydrateAvatars(document);
   }
 
   searchInput.addEventListener("input", renderTable);
   sortSelect.addEventListener("change", renderTable);
 
-  renderLeader();
-  renderPodium();
-  renderTable();
+  renderAll();
 })();
 </script>
 </body>

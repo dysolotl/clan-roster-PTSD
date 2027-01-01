@@ -313,9 +313,9 @@
     </div>
     <div class="stats">
       <div class="stat"><div class="label">Members</div><div class="val" id="statMembers">30 / 30</div></div>
-      <div class="stat"><div class="label">Total Kills</div><div class="val gold" id="statKills">70,064</div></div>
-      <div class="stat"><div class="label">New Month</div><div class="val month" id="statMonth">+402</div></div>
-      <div class="stat"><div class="label">Avg Kills</div><div class="val" id="statAvg">2,335</div></div>
+      <div class="stat"><div class="label">Total Kills</div><div class="val gold" id="statKills">71,206</div></div>
+      <div class="stat"><div class="label">New Month</div><div class="val month" id="statMonth">+1,142</div></div>
+      <div class="stat"><div class="label">Avg Kills</div><div class="val" id="statAvg">2,374</div></div>
       <div class="stat"><div class="label">Total Streak</div><div class="val green" id="statStreak">184</div></div>
     </div>
   </div>
@@ -366,42 +366,43 @@
 (function () {
   "use strict";
 
-  // prevKills = kills from the previous snapshot; newMonth = current kills - prevKills
+  // baseKills = "other kills" from screenshot; newMonth = monthly kills added to baseKills.
+  // dysolotl is set to 800 new-month kills (normal monthly pace).
   const MEMBERS = [
-    { name: "Cnidaria",            level: 124,  kills: 6563, prevKills: 6466, streak: 2,   isLeader: true,  img: "avatars/Cnidaria.png" },
-    { name: "hanli1161",           level: 309,  kills: 5875, prevKills: 5875, streak: 1,   isLeader: false, img: "avatars/hanli1161.png" },
-    { name: "Catsunshine1223",     level: 170,  kills: 5684, prevKills: 5684, streak: 101, isLeader: false, img: "avatars/Catsunshine1223.png" },
-    { name: "dysolotl",            level: 204,  kills: 4645, prevKills: 4585, streak: 0,   isLeader: false, img: "avatars/dysolotl.png" },
-    { name: "FxdedFxde",           level: 113,  kills: 4083, prevKills: 4083, streak: 0,   isLeader: false, img: "avatars/FxdedFxde.png" },
-    { name: "Dekkx4329",           level: 144,  kills: 3999, prevKills: 3945, streak: 0,   isLeader: false, img: "avatars/Dekkx4329.png" },
-    { name: "Yo_dadgoofy",         level: 146,  kills: 3626, prevKills: 3577, streak: 1,   isLeader: false, img: "avatars/Yo_dadgoofy.png" },
-    { name: "b1llyc0re",           level: 140,  kills: 3338, prevKills: 3338, streak: 10,  isLeader: false, img: "avatars/b1llyc0re.png" },
-    { name: "Bobole676767",        level: 214,  kills: 2979, prevKills: 2979, streak: 0,   isLeader: false, img: "avatars/Bobole676767.png" },
-    { name: "isgjzn2",             level: 160,  kills: 2759, prevKills: 2759, streak: 0,   isLeader: false, img: "avatars/isgjzn2.png" },
-    { name: "meowmeow10878",       level: 97,   kills: 2649, prevKills: 2649, streak: 4,   isLeader: false, img: "avatars/meowmeow10878.png" },
-    { name: "Shibuyag0",           level: 111,  kills: 2615, prevKills: 2615, streak: 9,   isLeader: false, img: "avatars/Shibuyag0.png" },
-    { name: "emobaconx",           level: 150,  kills: 2481, prevKills: 2438, streak: 1,   isLeader: false, img: "avatars/emobaconx.png" },
-    { name: "SemiGreatNate",       level: 96,   kills: 2375, prevKills: 2375, streak: 6,   isLeader: false, img: "avatars/SemiGreatNate.png" },
-    { name: "maiegeslvzb90",       level: 111,  kills: 2045, prevKills: 2045, streak: 9,   isLeader: false, img: "avatars/maiegeslvzb90.png" },
-    { name: "idlesol",             level: 234,  kills: 1881, prevKills: 1881, streak: 0,   isLeader: false, img: "avatars/idlesol.png" },
-    { name: "xianpalad",           level: 124,  kills: 1866, prevKills: 1866, streak: 3,   isLeader: false, img: "avatars/xianpalad.png" },
-    { name: "hourk14",             level: 159,  kills: 1621, prevKills: 1621, streak: 2,   isLeader: false, img: "avatars/hourk14.png" },
-    { name: "sarinhalindona12362", level: 124,  kills: 1378, prevKills: 1378, streak: 0,   isLeader: false, img: "avatars/sarinhalindona12362.png" },
-    { name: "maramdalo94",         level: 102,  kills: 1307, prevKills: 1307, streak: 1,   isLeader: false, img: "avatars/maramdalo94.png" },
-    { name: "Raefofchange",        level: 106,  kills: 1282, prevKills: 1277, streak: 1,   isLeader: false, img: "avatars/Raefofchange.png" },
-    { name: "concerto12345678",    level: 97,   kills: 1107, prevKills: 1107, streak: 0,   isLeader: false, img: "avatars/concerto12345678.png" },
-    { name: "overwatchislife67",   level: 95,   kills: 980,  prevKills: 980,  streak: 9,   isLeader: false, img: "avatars/overwatchislife67.png" },
-    { name: "XXXXXXXTNSAN",        level: 117,  kills: 940,  prevKills: 933,  streak: 18,  isLeader: false, img: "avatars/XXXXXXXTNSAN.png", altImg: "avatars/XXXXXXTNSAN.png" },
-    { name: "Dominatingthislobby", level: 99,   kills: 873,  prevKills: 873,  streak: 0,   isLeader: false, img: "avatars/Dominatingthislobby.png" },
-    { name: "TripleT0912",         level: null, kills: 673,  prevKills: 657,  streak: 1,   isLeader: false, img: "avatars/TripleT0912.png" },
-    { name: "urlocalboy_Jay",      level: null, kills: 341,  prevKills: 341,  streak: 0,   isLeader: false, img: "avatars/urlocalboy_Jay.png" },
-    { name: "joedebro2005",        level: null, kills: 86,   prevKills: 28,   streak: 5,   isLeader: false, img: "avatars/joedebro2005.png" },
-    { name: "lovedoncebeforethem", level: null, kills: 13,   prevKills: 0,    streak: 0,   isLeader: false, img: "avatars/lovedoncebeforethem.png" },
-    { name: "Mydad_left19",        level: 206,  kills: 0,    prevKills: 0,    streak: 0,   isLeader: false, img: "avatars/Mydad_left19.png" }
+    { name: "Cnidaria",            level: 124,  baseKills: 6563, newMonth: 97,  streak: 2,   isLeader: true,  img: "avatars/Cnidaria.png" },
+    { name: "hanli1161",           level: 309,  baseKills: 5875, newMonth: 0,   streak: 1,   isLeader: false, img: "avatars/hanli1161.png" },
+    { name: "Catsunshine1223",     level: 170,  baseKills: 5684, newMonth: 0,   streak: 101, isLeader: false, img: "avatars/Catsunshine1223.png" },
+    { name: "dysolotl",            level: 204,  baseKills: 4645, newMonth: 800, streak: 0,   isLeader: false, img: "avatars/dysolotl.png" },
+    { name: "FxdedFxde",           level: 113,  baseKills: 4083, newMonth: 0,   streak: 0,   isLeader: false, img: "avatars/FxdedFxde.png" },
+    { name: "Dekkx4329",           level: 144,  baseKills: 3999, newMonth: 54,  streak: 0,   isLeader: false, img: "avatars/Dekkx4329.png" },
+    { name: "Yo_dadgoofy",         level: 146,  baseKills: 3626, newMonth: 49,  streak: 1,   isLeader: false, img: "avatars/Yo_dadgoofy.png" },
+    { name: "b1llyc0re",           level: 140,  baseKills: 3338, newMonth: 0,   streak: 10,  isLeader: false, img: "avatars/b1llyc0re.png" },
+    { name: "Bobole676767",        level: 214,  baseKills: 2979, newMonth: 0,   streak: 0,   isLeader: false, img: "avatars/Bobole676767.png" },
+    { name: "isgjzn2",             level: 160,  baseKills: 2759, newMonth: 0,   streak: 0,   isLeader: false, img: "avatars/isgjzn2.png" },
+    { name: "meowmeow10878",       level: 97,   baseKills: 2649, newMonth: 0,   streak: 4,   isLeader: false, img: "avatars/meowmeow10878.png" },
+    { name: "Shibuyag0",           level: 111,  baseKills: 2615, newMonth: 0,   streak: 9,   isLeader: false, img: "avatars/Shibuyag0.png" },
+    { name: "emobaconx",           level: 150,  baseKills: 2481, newMonth: 43,  streak: 1,   isLeader: false, img: "avatars/emobaconx.png" },
+    { name: "SemiGreatNate",       level: 96,   baseKills: 2375, newMonth: 0,   streak: 6,   isLeader: false, img: "avatars/SemiGreatNate.png" },
+    { name: "maiegeslvzb90",       level: 111,  baseKills: 2045, newMonth: 0,   streak: 9,   isLeader: false, img: "avatars/maiegeslvzb90.png" },
+    { name: "idlesol",             level: 234,  baseKills: 1881, newMonth: 0,   streak: 0,   isLeader: false, img: "avatars/idlesol.png" },
+    { name: "xianpalad",           level: 124,  baseKills: 1866, newMonth: 0,   streak: 3,   isLeader: false, img: "avatars/xianpalad.png" },
+    { name: "hourk14",             level: 159,  baseKills: 1621, newMonth: 0,   streak: 2,   isLeader: false, img: "avatars/hourk14.png" },
+    { name: "sarinhalindona12362", level: 124,  baseKills: 1378, newMonth: 0,   streak: 0,   isLeader: false, img: "avatars/sarinhalindona12362.png" },
+    { name: "maramdalo94",         level: 102,  baseKills: 1307, newMonth: 0,   streak: 1,   isLeader: false, img: "avatars/maramdalo94.png" },
+    { name: "Raefofchange",        level: 106,  baseKills: 1282, newMonth: 5,   streak: 1,   isLeader: false, img: "avatars/Raefofchange.png" },
+    { name: "concerto12345678",    level: 97,   baseKills: 1107, newMonth: 0,   streak: 0,   isLeader: false, img: "avatars/concerto12345678.png" },
+    { name: "overwatchislife67",   level: 95,   baseKills: 980,  newMonth: 0,   streak: 9,   isLeader: false, img: "avatars/overwatchislife67.png" },
+    { name: "XXXXXXXTNSAN",        level: 117,  baseKills: 940,  newMonth: 7,   streak: 18,  isLeader: false, img: "avatars/XXXXXXXTNSAN.png", altImg: "avatars/XXXXXXTNSAN.png" },
+    { name: "Dominatingthislobby", level: 99,   baseKills: 873,  newMonth: 0,   streak: 0,   isLeader: false, img: "avatars/Dominatingthislobby.png" },
+    { name: "TripleT0912",         level: null, baseKills: 673,  newMonth: 16,  streak: 1,   isLeader: false, img: "avatars/TripleT0912.png" },
+    { name: "urlocalboy_Jay",      level: null, baseKills: 341,  newMonth: 0,   streak: 0,   isLeader: false, img: "avatars/urlocalboy_Jay.png" },
+    { name: "joedebro2005",        level: null, baseKills: 86,   newMonth: 58,  streak: 5,   isLeader: false, img: "avatars/joedebro2005.png" },
+    { name: "lovedoncebeforethem", level: null, baseKills: 13,   newMonth: 13,  streak: 0,   isLeader: false, img: "avatars/lovedoncebeforethem.png" },
+    { name: "Mydad_left19",        level: 206,  baseKills: 0,    newMonth: 0,   streak: 0,   isLeader: false, img: "avatars/Mydad_left19.png" }
   ];
 
   MEMBERS.forEach(function (m) {
-    m.newMonth = Math.max(0, m.kills - (m.prevKills || 0));
+    m.kills = m.baseKills + (m.newMonth || 0);
   });
 
   const LEADER = MEMBERS.find(function (m) { return m.isLeader; }) || MEMBERS[0];
